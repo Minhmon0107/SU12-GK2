@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn Tập Lịch Sử 12 – Đối Ngoại Việt Nam</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #c0392b;
+    --red-dark: #922b21;
+    --red-light: #f1948a;
+    --gold: #d4a017;
+    --gold-light: #f5d67a;
+    --cream: #fdf8f0;
+    --ink: #1a0a00;
+    --mid: #5a3a2a;
+    --light-bg: #fef9f2;
+    --card-bg: #ffffff;
+    --border: #e8d5c4;
+    --correct: #1a7d46;
+    --wrong: #c0392b;
+    --neutral: #7f8c8d;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 60%, #e74c3c 100%);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .header-inner {
+    max-width: 900px; margin: 0 auto;
+    padding: 40px 24px 32px;
+    position: relative;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 36px);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  header p {
+    font-size: 14px; opacity: 0.85; font-weight: 300;
+    margin-bottom: 24px;
+  }
+  .star-flag {
+    position: absolute; right: 24px; top: 50%; transform: translateY(-50%);
+    font-size: 72px; opacity: 0.12;
+  }
+
+  /* ── TABS ── */
+  .tab-bar {
+    background: var(--ink);
+    display: flex;
+    max-width: 900px; margin: 0 auto;
+    padding: 0 24px;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: none; border: none; color: rgba(255,255,255,0.55);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 13px; font-weight: 600;
+    padding: 14px 20px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all .2s;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+  .tab-btn:hover { color: rgba(255,255,255,0.85); }
+  .tab-btn.active {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── MAIN ── */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  main { max-width: 900px; margin: 0 auto; padding: 32px 24px; }
+
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 24px;
+  }
+  .section-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--red); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 900;
+    flex-shrink: 0;
+  }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; }
+  .section-sub { font-size: 13px; color: var(--mid); margin-top: 2px; }
+
+  /* ── QUIZ CONTROLS ── */
+  .quiz-controls {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 20px; align-items: center;
+  }
+  .btn {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 13px; font-weight: 600;
+    padding: 8px 18px; border-radius: 8px;
+    border: none; cursor: pointer;
+    transition: all .15s;
+  }
+  .btn-primary {
+    background: var(--red); color: white;
+  }
+  .btn-primary:hover { background: var(--red-dark); }
+  .btn-ghost {
+    background: transparent; color: var(--red);
+    border: 1.5px solid var(--red);
+  }
+  .btn-ghost:hover { background: var(--red); color: white; }
+  .btn-gold {
+    background: var(--gold); color: var(--ink);
+  }
+  .btn-gold:hover { background: #c49010; }
+
+  .score-display {
+    margin-left: auto;
+    background: var(--ink); color: white;
+    font-size: 13px; font-weight: 600;
+    padding: 8px 16px; border-radius: 8px;
+    display: none;
+  }
+  .score-display.show { display: block; }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    transition: border-color .2s;
+  }
+  .q-card:hover { border-color: #d4a0a0; }
+  .q-num {
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--red);
+    margin-bottom: 8px;
+  }
+  .q-text {
+    font-size: 15px; font-weight: 500; line-height: 1.55;
+    margin-bottom: 14px; color: var(--ink);
+  }
+  .q-quote {
+    background: #fef5e7;
+    border-left: 4px solid var(--gold);
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 13.5px; line-height: 1.6; color: var(--mid);
+    font-style: italic;
+  }
+  .q-quote .q-source {
+    font-size: 12px; margin-top: 6px; opacity: 0.8; font-style: normal; font-weight: 600;
+  }
+
+  /* MC Options */
+  .options { display: grid; gap: 8px; }
+  .option {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 11px 14px; border-radius: 9px;
+    border: 1.5px solid var(--border);
+    cursor: pointer; transition: all .15s;
+    font-size: 14px; line-height: 1.45;
+  }
+  .option:hover { border-color: var(--red-light); background: #fff5f5; }
+  .option.selected { border-color: var(--red); background: #fff0ef; }
+  .option.correct { border-color: var(--correct); background: #e8f8ee; color: #0f5132; }
+  .option.wrong { border-color: var(--wrong); background: #fdecea; color: #7b1818; }
+  .option.reveal-correct { border-color: var(--correct); background: #e8f8ee; color: #0f5132; }
+  .opt-label {
+    min-width: 22px; height: 22px; border-radius: 50%;
+    background: #f0e8e0; font-weight: 700; font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .option.selected .opt-label { background: var(--red); color: white; }
+  .option.correct .opt-label { background: var(--correct); color: white; }
+  .option.wrong .opt-label { background: var(--wrong); color: white; }
+  .option.reveal-correct .opt-label { background: var(--correct); color: white; }
+  .option.disabled { pointer-events: none; }
+
+  /* DS Options */
+  .ds-sub { margin-bottom: 10px; }
+  .ds-label {
+    font-size: 13.5px; font-weight: 500; margin-bottom: 6px; color: var(--mid);
+  }
+  .ds-buttons { display: flex; gap: 8px; }
+  .ds-btn {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 13px; font-weight: 600;
+    padding: 7px 20px; border-radius: 7px;
+    border: 1.5px solid var(--border);
+    cursor: pointer; transition: all .15s;
+    background: white;
+  }
+  .ds-btn:hover { border-color: var(--red-light); }
+  .ds-btn.selected-d { background: #fff0ef; border-color: var(--red); color: var(--red); }
+  .ds-btn.selected-s { background: #eef4ff; border-color: #2980b9; color: #2980b9; }
+  .ds-btn.correct { background: #e8f8ee; border-color: var(--correct); color: var(--correct); }
+  .ds-btn.wrong { background: #fdecea; border-color: var(--wrong); color: var(--wrong); }
+  .ds-btn.disabled { pointer-events: none; }
+
+  /* Feedback */
+  .q-feedback {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13px; font-weight: 500;
+    display: none;
+  }
+  .q-feedback.correct-fb { background: #e8f8ee; color: #0f5132; display: block; }
+  .q-feedback.wrong-fb { background: #fdecea; color: #7b1818; display: block; }
+
+  /* ── ESSAY ── */
+  .essay-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .essay-header {
+    padding: 18px 22px;
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; gap: 16px;
+    transition: background .15s;
+  }
+  .essay-header:hover { background: #fdf3f0; }
+  .essay-q { font-size: 14.5px; font-weight: 600; line-height: 1.5; flex: 1; }
+  .essay-toggle {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--red); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+    transition: transform .2s;
+  }
+  .essay-header.open .essay-toggle { transform: rotate(45deg); }
+  .essay-body {
+    display: none;
+    padding: 0 22px 22px;
+    border-top: 1px solid var(--border);
+  }
+  .essay-body.open { display: block; }
+  .essay-section { margin-top: 16px; }
+  .essay-section h4 {
+    font-size: 13px; font-weight: 700;
+    color: var(--red); text-transform: uppercase; letter-spacing: 0.8px;
+    margin-bottom: 8px;
+  }
+  .essay-section p, .essay-section li {
+    font-size: 14px; line-height: 1.7; color: var(--mid);
+  }
+  .essay-section ul { padding-left: 18px; }
+  .essay-section li { margin-bottom: 4px; }
+  .essay-section .highlight {
+    background: #fef5e7; border-left: 3px solid var(--gold);
+    padding: 10px 14px; border-radius: 0 7px 7px 0; margin-top: 8px;
+    font-size: 13.5px; color: var(--ink); font-weight: 500;
+  }
+
+  /* Comparison table */
+  .compare-table {
+    width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px;
+  }
+  .compare-table th {
+    background: var(--red); color: white;
+    padding: 9px 12px; text-align: left; font-weight: 600;
+  }
+  .compare-table td {
+    padding: 9px 12px; border-bottom: 1px solid var(--border);
+    vertical-align: top; line-height: 1.55;
+  }
+  .compare-table tr:nth-child(even) td { background: #fdf8f3; }
+
+  /* Progress bar */
+  .progress-wrap { margin-bottom: 20px; }
+  .progress-info {
+    display: flex; justify-content: space-between;
+    font-size: 12px; font-weight: 600; color: var(--mid);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 6px; background: #e8d5c4; border-radius: 3px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--red), var(--gold));
+    border-radius: 3px; transition: width .3s;
+    width: 0%;
+  }
+
+  /* ── RESULT MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5); z-index: 1000;
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal-box {
+    background: white; border-radius: 20px;
+    padding: 36px; max-width: 400px; width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+  .modal-box .medal { font-size: 56px; margin-bottom: 12px; }
+  .modal-box h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 8px; }
+  .modal-box .score-big {
+    font-size: 48px; font-weight: 900; color: var(--red);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+  .modal-box .score-label { font-size: 14px; color: var(--mid); margin-bottom: 20px; }
+  .modal-close {
+    background: var(--red); color: white; border: none;
+    font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; font-weight: 600;
+    padding: 12px 28px; border-radius: 10px; cursor: pointer;
+  }
+
+  /* ── ADDED QUESTIONS MARKER ── */
+  .new-badge {
+    display: inline-block;
+    background: var(--gold); color: var(--ink);
+    font-size: 10px; font-weight: 700;
+    padding: 2px 7px; border-radius: 10px;
+    letter-spacing: 0.5px; vertical-align: middle;
+    margin-left: 6px;
+  }
+
+  @media (max-width: 600px) {
+    .quiz-controls { flex-direction: column; align-items: stretch; }
+    .score-display { margin-left: 0; }
+    header h1 { font-size: 20px; }
+    .star-flag { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-badge">Ôn tập Giữa Kì 2 · Lớp 12</div>
+    <h1>Lịch Sử Đối Ngoại Việt Nam<br>Thời Cận – Hiện Đại</h1>
+    <p>THPT Phan Châu Trinh · Tổ Lịch Sử · Năm học 2025–2026</p>
+    <div class="star-flag">★</div>
+  </div>
+  <!-- TAB BAR -->
+  <div style="background:rgba(0,0,0,0.25);">
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab(this, 'tn')">I. Trắc Nghiệm Nhiều Lựa Chọn</button>
+      <button class="tab-btn" onclick="switchTab(this, 'ds')">II. Trắc Nghiệm Đúng/Sai</button>
+      <button class="tab-btn" onclick="switchTab(this, 'tl')">III. Tự Luận</button>
+    </div>
+  </div>
+</header>
+
+<!-- TAB I: MULTIPLE CHOICE -->
+<div class="tab-content active" id="tab-tn">
+<main>
+  <div class="section-header">
+    <div class="section-icon">I</div>
+    <div>
+      <div class="section-title">Trắc Nghiệm Nhiều Lựa Chọn</div>
+      <div class="section-sub">60 câu hỏi · Chọn đáp án đúng · Câu 51–60 bổ sung thêm</div>
+    </div>
+  </div>
+
+  <div class="quiz-controls">
+    <button class="btn btn-primary" onclick="submitTN()">Nộp bài &amp; xem kết quả</button>
+    <button class="btn btn-ghost" onclick="resetTN()">Làm lại</button>
+    <button class="btn btn-gold" onclick="showAllAnswersTN()">Xem tất cả đáp án</button>
+    <div class="score-display" id="tn-score"></div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-info">
+      <span id="tn-progress-text">0 / 60 câu đã trả lời</span>
+      <span id="tn-progress-pct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="tn-progress-fill"></div></div>
+  </div>
+
+  <div id="tn-questions"></div>
+</main>
+</div>
+
+<!-- TAB II: TRUE/FALSE -->
+<div class="tab-content" id="tab-ds">
+<main>
+  <div class="section-header">
+    <div class="section-icon">II</div>
+    <div>
+      <div class="section-title">Trắc Nghiệm Đúng / Sai</div>
+      <div class="section-sub">14 câu hỏi · Mỗi câu có 4 ý (a,b,c,d) · Câu 11–14 bổ sung thêm</div>
+    </div>
+  </div>
+
+  <div class="quiz-controls">
+    <button class="btn btn-primary" onclick="submitDS()">Nộp bài &amp; xem kết quả</button>
+    <button class="btn btn-ghost" onclick="resetDS()">Làm lại</button>
+    <button class="btn btn-gold" onclick="showAllAnswersDS()">Xem tất cả đáp án</button>
+    <div class="score-display" id="ds-score"></div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-info">
+      <span id="ds-progress-text">0 / 56 ý đã trả lời</span>
+      <span id="ds-progress-pct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="ds-progress-fill"></div></div>
+  </div>
+
+  <div id="ds-questions"></div>
+</main>
+</div>
+
+<!-- TAB III: ESSAY -->
+<div class="tab-content" id="tab-tl">
+<main>
+  <div class="section-header">
+    <div class="section-icon">III</div>
+    <div>
+      <div class="section-title">Tự Luận</div>
+      <div class="section-sub">8 câu hỏi · Nhấn vào câu hỏi để xem gợi ý trả lời</div>
+    </div>
+  </div>
+  <div id="essay-questions"></div>
+</main>
+</div>
+
+<!-- RESULT MODAL -->
+<div class="modal-overlay" id="result-modal">
+  <div class="modal-box">
+    <div class="medal" id="modal-medal">🎉</div>
+    <h3 id="modal-title">Kết quả</h3>
+    <div class="score-big" id="modal-score">0</div>
+    <div class="score-label" id="modal-label"></div>
+    <button class="modal-close" onclick="closeModal()">Đóng</button>
+  </div>
+</div>
+
+<script>
+// ===================== DATA =====================
+
+const TN_DATA = [
+  {q:"Trong những năm 1905–1908, những hoạt động đối ngoại của Phan Bội Châu chủ yếu diễn ra ở",opts:["Xiêm (Thái Lan)","Trung Quốc","Nhật Bản","Liên Xô"],ans:"C"},
+  {q:"Nội dung nào sau đây là hoạt động đối ngoại của Phan Bội Châu đầu thế kỉ XX?",opts:["Tổ chức phong trào Đông du","Sáng lập Hội Liên hiệp thuộc địa","Gia nhập Quốc tế Cộng sản","Gia nhập Đảng Xã hội Pháp"],ans:"A"},
+  {q:"Trong quá trình hoạt động ở Trung Quốc, Phan Bội Châu đã tham gia thành lập tổ chức nào sau đây?",opts:["Việt Nam Quang phục hội","Điền – Quế – Việt liên minh","Việt Nam Quốc dân đảng","Phong trào Đông Du"],ans:"A"},
+  {q:"Năm 1908, Phan Bội Châu đã tham gia thành lập tổ chức nào sau đây?",opts:["Hội liên hiệp thuộc địa","Điền – Quế – Việt liên minh","Liên minh Việt – Miên – Lào","Mặt trận tổ quốc Việt Nam"],ans:"B"},
+  {q:"Năm 1911, Phan Bội Châu hoạt động tại",opts:["Việt Nam","Liên Xô","Trung Quốc","Thái Lan"],ans:"C"},
+  {q:"Phong trào nào sau đây được Phan Bội Châu tổ chức trong giai đoạn 1905–1908?",opts:["Tây học","Cải cách","Bạo động","Đông Du"],ans:"D"},
+  {q:"Mục đích thực hiện các hoạt động đối ngoại của Phan Bội Châu đầu thế kỉ XX là",opts:["thiết lập chế độ quân chủ chuyên chế","giành độc lập cho dân tộc Việt Nam","cải cách kinh tế xã hội ở Việt Nam","nhằm liên kết với cách mạng các nước"],ans:"B"},
+  {q:"Từ năm 1905 đến năm 1917, các tổ chức mà Phan Bội Châu thành lập có mục đích nào sau đây?",opts:["Vận động cải cách và duy tân","Cải cách kinh tế, chính trị","Đánh đuổi thực dân Pháp giành độc lập","Lật đổ chế độ phong kiến chuyên chế"],ans:"C"},
+  {q:"Mục đích thực hiện các hoạt động đối ngoại của Phan Chu Trinh là",opts:["vận động cải cách và duy tân","tiến hành khởi nghĩa vũ trang","tập hợp lực lượng cách mạng","xin viện trợ các nước châu Âu"],ans:"A"},
+  {q:"Một trong những hoạt động đối ngoại của Phan Châu Trinh đầu thế kỷ XX là",opts:["Sáng lập hội liên hiệp các dân tộc bị áp bức ở Á Đông","Thành lập và phát triển các hoạt động của Việt Nam Quang phục hội","Tham gia sáng lập Đảng Cộng sản và Đảng Xã hội Pháp","Viết báo, diễn thuyết để thức tỉnh dư luận Pháp về tình hình Việt Nam"],ans:"D"},
+  {q:"Quốc gia nào sau đây là một trong những địa điểm diễn ra các hoạt động đối ngoại của Phan Châu Trinh năm 1912?",opts:["Pháp","Ấn Độ","Liên Xô","Ba Lan"],ans:"A"},
+  {q:"Trong những năm ở Pháp (1911–1925), Phan Châu Trinh đã có hoạt động đối ngoại nào sau đây?",opts:["Viết báo, diễn thuyết để thức tỉnh dư luận Pháp về tình hình Việt Nam","Sáng lập Hội Chấn Hoa Hưng Á và nhiều tổ chức chính trị khác","Tố cáo và lên án Chính phủ Pháp cùng chính phủ các nước phương Tây","Tổ chức phong trào Đông du, tham gia các hoạt động của Đảng Xã hội Pháp"],ans:"A"},
+  {q:"Đầu thế kỉ XX, Phan Bội Châu, Phan Châu Trinh, Nguyễn Ái Quốc là những nhà yêu nước Việt Nam tiêu biểu thực hiện",opts:["những hoạt động đối ngoại bước đầu","những hoạt động ngoại giao chính thức","các hoạt động ngoại giao với các nước","các hoạt động đối ngoại chính thức"],ans:"A"},
+  {q:"Một trong những hoạt động đối ngoại của Nguyễn Ái Quốc trong giai đoạn 1918–1920 là",opts:["tham gia sáng lập đảng Cộng sản Liên Xô và đảng Cộng sản Pháp","gửi bản yêu sách của nhân dân An Nam đến hội nghị Vécxai (Pháp)","gửi bảng Điều trần gửi Hội nhân quyền ở Paris (Pháp)","tham gia sáng lập Việt Nam Quang phục Hội"],ans:"B"},
+  {q:"Trong giai đoạn 1921–1930, Nguyễn Ái Quốc đã tham gia sáng lập tổ chức nào dưới đây?",opts:["Hội Liên hiệp thuộc địa","Mặt trận Tổ quốc Việt Nam","Điền Quế Việt liên minh","Liên minh Việt – Miên – Lào"],ans:"A"},
+  {q:"Trong quá trình hoạt động tại Pháp (1919–1923), Nguyễn Ái Quốc đã",opts:["thành lập Hội Việt Nam Cách mạng Thanh niên","làm chủ nhiệm kiêm chủ bút báo Người cùng khổ","làm chủ nhiệm kiêm chủ bút báo Thanh niên","tham dự Hội nghị Quốc tế Nông dân lần thứ III"],ans:"B"},
+  {q:"Một trong những quốc gia Nguyễn Ái Quốc có hoạt động đối ngoại trong giai đoạn từ năm 1923 đến năm 1924 là",opts:["Ấn Độ","Liên Xô","Thái Lan","Anh"],ans:"B"},
+  {q:"Năm 1919, Nguyễn Ái Quốc có hoạt động đối ngoại nào sau đây?",opts:["Sang Liên Xô dự lễ tang Lênin, nghiên cứu chủ nghĩa Mác","Tham dự Đại hội Tua, bỏ phiếu tán thành gia nhập Quốc tế III","Gửi bản yêu sách của Nhân dân An Nam đến Hội nghị Véc-xai","Tham gia đoàn cố vấn cao cấp của Liên Xô đến Trung Quốc"],ans:"C"},
+  {q:"Sự kiện nào sau đây đánh dấu Nguyễn Ái Quốc tìm ra con đường cứu nước, giải phóng cho dân tộc Việt Nam?",opts:["Bỏ phiếu tán thành gia nhập Quốc tế ba (1920)","Gửi bản yêu sách của Nhân dân An Nam (1919)","Đọc được bản Luận cương của Lênin (1920)","Tham gia hợp nhất các tổ chức Cộng sản (1930)"],ans:"C"},
+  {q:"Hoạt động đối ngoại của Đảng Cộng sản Đông Dương trong giai đoạn 1930–1940 là",opts:["duy trì liên lạc với Quốc tế Cộng sản, các Đảng Cộng sản và phong trào vô sản ở các nước","duy trì liên lạc với Quốc tế Vô sản, các đảng xã hội và phong trào vô sản ở các nước","thể hiện sự ủng hộ Liên Xô, các nước xã hội chủ nghĩa và các nước thuộc phe Đồng minh","thể hiện sự ủng hộ các nước thuộc phe Đồng minh và các nước xã hội chủ nghĩa"],ans:"A"},
+  {q:"Trong giai đoạn 1941–1945, chủ trương và chính sách đối ngoại của Đảng Cộng sản Đông Dương được thể hiện chủ yếu thông qua tổ chức nào sau đây?",opts:["Ban Chỉ huy hải ngoại","Mặt trận Liên Việt","Quốc tế Cộng sản","Mặt trận Việt Minh"],ans:"D"},
+  {q:"Hội nghị Giơ-ne-vơ năm 1954 được triệu tập để giải quyết vấn đề nào sau đây?",opts:["Triều Tiên","Đông Dương","Trung Đông","Đông Âu"],ans:"B"},
+  {q:"Một trong những quốc gia mà nước Việt Nam Dân chủ Cộng hoà thiết lập quan hệ ngoại giao trong năm 1950 là",opts:["Nhật Bản","Trung Quốc","Pháp","Anh"],ans:"B"},
+  {q:"Ngày 14–9–1946, Chủ tịch Hồ Chí Minh đã kí với Pháp văn kiện nào sau đây?",opts:["Tạm ước Việt–Pháp","Hiệp định Sơ bộ","Hiệp định Pa-ri","Hiệp định Giơ-ne-vơ"],ans:"A"},
+  {q:"Năm 1951, tổ chức nào sau đây ra đời nhằm tăng cường mối quan hệ đoàn kết giữa ba nước Đông Dương trong kháng chiến chống Pháp (1945–1954)?",opts:["Đảng Cộng sản Đông Dương","Đảng Cộng sản Pháp","Liên minh nhân dân Việt – Miên – Lào","Mặt trận Việt Minh"],ans:"C"},
+  {q:"Trước ngày 6–3–1946, Chính phủ nước Việt Nam Dân chủ Cộng hoà thực hiện chính sách ngoại giao mềm mỏng với",opts:["Thực dân Pháp","Đế quốc Mỹ","Quân phiệt Nhật Bản","Trung Hoa Dân quốc"],ans:"D"},
+  {q:"Từ năm 1954 đến năm 1958, nước Việt Nam Dân chủ Cộng hoà có hoạt động ngoại giao chủ yếu nào sau đây?",opts:["Bình thường hoá quan hệ ngoại giao với Mỹ","Đấu tranh yêu cầu thực hiện Hiệp định Giơ-ne-vơ","Tham gia giải quyết vấn đề ở Cam-pu-chia","Trở thành thành viên của tổ chức Liên hợp quốc"],ans:"B"},
+  {q:"Hoạt động đối ngoại của Việt Nam trong kháng chiến chống Mỹ (1954–1975) tập trung củng cố, phát triển quan hệ với quốc gia nào sau đây?",opts:["Anh","Pháp","Liên Xô","Mỹ"],ans:"C"},
+  {q:"Sự kiện nào sau đây diễn ra vào năm 1970, nhằm tăng cường quan hệ đoàn kết giữa ba nước Đông Dương?",opts:["Hội nghị cấp cao ba nước Đông Dương","Đại hội lần thứ II của Đảng Cộng sản Đông Dương","Đại hội lần thứ V của Quốc tế Cộng sản","Cam-pu-chia trở thành thành viên của ASEAN"],ans:"A"},
+  {q:"Từ năm 1968 đến năm 1973, Việt Nam cử các phái đoàn ngoại giao, tham gia đàm phán, kí kết văn kiện nào sau đây?",opts:["Định ước Hen-xin-ki","Hiệp định Pa-ri","Hiệp định Giơ-ne-vơ","Hiệp ước Pa-tơ-nốt"],ans:"B"},
+  {q:"Ngay sau khi nước Việt Nam Dân chủ Cộng hoà thành lập, Chủ tịch Hồ Chí Minh đã",opts:["gửi thư, điện và công hàm cho Đại hội đồng Liên hợp quốc","sang Trung Quốc vận động ngoại giao với lực lượng Đồng minh","từ bến cảng Nhà Rồng ra đi tìm đường cứu nước cho dân tộc","thúc đẩy bình thường hoá quan hệ ngoại giao với Trung Quốc"],ans:"A"},
+  {q:"Trong giai đoạn (1975–1985), hoạt động đối ngoại của Việt Nam diễn ra trong bối cảnh nào sau đây?",opts:["Thế bao vây, cấm vận Việt Nam đã được dỡ bỏ","Việt Nam đã hoàn thành thống nhất về lãnh thổ","Cuộc kháng chiến chống Mĩ diễn ra quyết liệt","Miền Bắc xây dựng thành công chủ nghĩa xã hội"],ans:"B"},
+  {q:"Trong giai đoạn (1975–1985), Việt Nam thực hiện hoạt động đối ngoại chủ yếu nào sau đây?",opts:["Đẩy mạnh hợp tác toàn diện với Liên Xô","Quan hệ đối tác chiến lược toàn diện với Mĩ","Gia nhập Tổ chức Thương mại Thế giới (WTO)","Gia nhập Hiệp hội các quốc gia Đông Nam Á"],ans:"A"},
+  {q:"Trong giai đoạn (1975–1985), Việt Nam thực hiện hoạt động đối ngoại nào sau đây?",opts:["Cải thiện quan hệ với các nước Đông Nam Á","Đẩy mạnh hợp tác toàn diện với các nước châu Phi","Tham gia tổ chức Thương mại thế giới","Bình thường hóa quan hệ ngoại giao với Mĩ"],ans:"A"},
+  {q:"Biểu hiện của quan hệ hợp tác toàn diện giữa Việt Nam và Liên Xô trong giai đoạn 1975–1986 là",opts:["chấm dứt bao vây, cấm vận nền kinh tế Việt Nam","nhiều hiệp ước trên nhiều lĩnh vực được kí kết","phát triển quan hệ đối tác chiến lược toàn diện","phối hợp, giúp đỡ Campuchia chống Khơ-me Đỏ"],ans:"B"},
+  {q:"Nội dung phản ánh biểu hiện của việc đẩy mạnh quan hệ hợp tác với các nước Đông Nam Á trong giai đoạn 1975–1986 là",opts:["kí với Lào Hiệp ước Hữu nghị và hợp tác","giúp đỡ Thái Lan phát triển kinh tế","gia nhập tổ chức ASEAN là thành viên thứ 7","tham gia Hiệp định thương mại tự do ASEAN"],ans:"A"},
+  {q:"Năm 1978, Việt Nam có hoạt động đối ngoại nổi bật nào sau đây?",opts:["Việt Nam và Liên Xô cùng kí Hiệp ước hữu nghị và hợp tác","Việt Nam và Trung Quốc bình thường hóa quan hệ ngoại giao","Phát triển quan hệ đối tác chiến lược toàn diện với Hàn Quốc","Việt Nam gia nhập Tổ chức Thương mại Thế giới (WTO)"],ans:"A"},
+  {q:"Từ năm 1986 đến nay, hoạt động đối ngoại của Việt Nam diễn ra trong bối cảnh nào sau đây?",opts:["Thế bao vây, cấm vận Việt Nam đã được dỡ bỏ","Cuộc Chiến tranh lạnh đã chấm dứt hoàn toàn","Cuộc kháng chiến chống Mĩ diễn ra quyết liệt","Xu thế khu vực hóa, toàn cầu hóa đã phát triển"],ans:"D"},
+  {q:"Nội dung nào sau đây là một trong những hoạt động đối ngoại của Việt Nam đối với Trung Quốc trong giai đoạn 1975–1985?",opts:["đàm phán giải quyết vấn đề xung đột biên giới","hội nghị thượng đỉnh bàn về vấn đề của ASEAN","đàm phán về việc khai thác chung nguồn khí đốt","thương lượng để Trung Quốc tăng cường viện trợ"],ans:"A"},
+  {q:"Năm 1978, Việt Nam gia nhập tổ chức nào sau đây?",opts:["Hội đồng tương trợ kinh tế (SEV)","Liên minh châu Âu (EU)","Hiệp hội các quốc gia Đông Nam Á (ASEAN)","Hiệp ước Bắc Đại Tây Dương (NATO)"],ans:"A"},
+  {q:"Từ năm 1975–1985, các hoạt động đối ngoại của Việt Nam chú trọng phát triển quan hệ hữu nghị với quốc gia nào sau đây?",opts:["Malaysia","Brunây","Thái Lan","Lào"],ans:"D"},
+  {q:"Hoạt động đối ngoại nào sau đây diễn ra trong kháng chiến chống Pháp?",opts:["Hiệp hội các quốc gia Đông Nam Á (ASEAN)","Thành lập Liên minh Việt – Miên – Lào","Diễn đàn hợp tác kinh tế châu Á – Thái Bình Dương (APEC)","Khu vực mậu dịch tự do ASEAN (AFTA)"],ans:"B"},
+  {q:"Việt Nam đã thực hiện chiến lược nào để nâng cao vị thế quốc tế từ năm 1986 đến năm 2024?",opts:["Hạn chế quan hệ đối tác nước ngoài","Chỉ tập trung vào các liên minh quân sự","Tham gia vào ngoại giao đa phương","Giảm sự tham gia vào các diễn đàn toàn cầu"],ans:"C"},
+  {q:"Năm 1995, Việt Nam có hoạt động đối ngoại nổi bật nào sau đây?",opts:["Việt Nam và Liên Xô kí Hiệp ước hữu nghị và hợp tác","Phát triển quan hệ đối tác chiến lược toàn diện với Ấn Độ","Việt Nam và Hoa Kì bình thường hóa quan hệ ngoại giao","Việt Nam gia nhập Tổ chức Thương mại Thế giới (WTO)"],ans:"C"},
+  {q:"Từ năm 1986 đến nay, Việt Nam thực hiện hoạt động đối ngoại nào sau đây?",opts:["Đẩy mạnh hoạt động đối ngoại với các nước xã hội chủ nghĩa Đông Âu","Gia nhập, đóng góp tích cực cho các tổ chức, diễn đàn quốc tế","Đẩy mạnh quan hệ, kí Hiệp ước hữu nghị và hợp tác với Liên Xô","Gia nhập vào Liên Hợp quốc và trở thành thành viên thứ 149"],ans:"B"},
+  {q:"Năm 1991, Việt Nam có hoạt động đối ngoại nổi bật nào sau đây?",opts:["Việt Nam và Trung Quốc bình thường hóa quan hệ ngoại giao","Phát triển quan hệ đối tác chiến lược toàn diện với Nhật Bản","Việt Nam và Hoa Kì đã bình thường hóa quan hệ ngoại giao","Việt Nam gia nhập Tổ chức Thương mại Thế giới (WTO)"],ans:"A"},
+  {q:"Từ năm 1986 đến nay, Việt Nam có hoạt động đối ngoại chủ yếu nào sau đây?",opts:["Việt Nam kí với Lào bản Hiệp ước Hữu nghị và hợp tác","Phát triển quan hệ đối tác với tất cả các nước trên thế giới","Giúp đỡ Mianma chống lại chế độ diệt chủng Khơme đỏ","Tổ chức thành công nhiều hoạt động của tổ chức ASEAN"],ans:"D"},
+  {q:"Đến năm 2020, Việt Nam đã thể hiện là một quốc gia năng động, tích cực trong hoạt động đối ngoại qua biểu hiện nào sau đây?",opts:["Cùng với Liên Xô trở thành thành trì của chủ nghĩa xã hội trên thế giới","Tham gia tất cả các diễn đàn quốc tế về giải quyết các vấn đề toàn cầu","Thành viên của 63 tổ chức quốc tế và hơn 500 tổ chức phi chính phủ","Hợp tác tích cực, có hiệu quả trong tất cả các tổ chức, diễn đàn quốc tế"],ans:"C"},
+  {q:"Năm 2007, Việt Nam trở thành thành viên của tổ chức nào sau đây?",opts:["Hội đồng tương trợ kinh tế (SEV)","Tổ chức thương mại thế giới (WTO)","Thành viên Liên Hợp quốc (UN)","Phong trào không liên kết"],ans:"B"},
+  {q:"Năm 1995, Việt Nam trở thành thành viên của tổ chức khu vực nào sau đây?",opts:["Hiệp hội các quốc gia Đông Nam Á","Tổ chức Y tế thế giới","Liên minh châu Âu","Quỹ nhi đồng Liên hợp quốc"],ans:"A"},
+  // ===== BỔ SUNG (51–60) =====
+  {q:"Ngày 6/3/1946, Chủ tịch Hồ Chí Minh kí với đại diện Pháp văn kiện nào sau đây?",opts:["Tạm ước Việt–Pháp","Hiệp định Sơ bộ","Hiệp định Giơ-ne-vơ","Định ước Hen-xin-ki"],ans:"B",isNew:true},
+  {q:"Chính sách đối ngoại \"muốn là bạn với tất cả các nước\" được Đảng Cộng sản Việt Nam chính thức tuyên bố tại đại hội nào?",opts:["Đại hội VI (1986)","Đại hội VII (1991)","Đại hội VIII (1996)","Đại hội IX (2001)"],ans:"B",isNew:true},
+  {q:"Năm 1977, Việt Nam gia nhập tổ chức quốc tế nào sau đây?",opts:["Tổ chức Thương mại Thế giới (WTO)","Liên hợp quốc (UN)","ASEAN","Hội đồng tương trợ kinh tế (SEV)"],ans:"B",isNew:true},
+  {q:"Trong cuộc kháng chiến chống Pháp (1945–1954), thắng lợi nào trên mặt trận ngoại giao tạo \"cú hích\" quyết định, buộc Pháp ngồi vào bàn đàm phán Giơ-ne-vơ?",opts:["Chiến thắng Biên giới Thu Đông 1950","Chiến thắng Việt Bắc Thu Đông 1947","Chiến thắng Điện Biên Phủ 1954","Ký Tạm ước 14/9/1946"],ans:"C",isNew:true},
+  {q:"Sự kiện Việt Nam bình thường hóa quan hệ với Hoa Kỳ (1995) thuộc giai đoạn đối ngoại nào?",opts:["1945–1954","1954–1975","1975–1985","Từ 1986 đến nay"],ans:"D",isNew:true},
+  {q:"Đường lối đối ngoại \"độc lập, tự chủ, đa dạng hóa, đa phương hóa\" quan hệ quốc tế được Đảng Cộng sản Việt Nam khởi xướng từ đại hội nào?",opts:["Đại hội IV (1976)","Đại hội V (1982)","Đại hội VI (1986)","Đại hội VII (1991)"],ans:"C",isNew:true},
+  {q:"Năm 2020, Việt Nam đảm nhiệm vai trò nào trong tổ chức ASEAN?",opts:["Tổng thư ký ASEAN","Chủ tịch ASEAN","Phó Chủ tịch ASEAN","Quan sát viên ASEAN"],ans:"B",isNew:true},
+  {q:"Tổ chức nào sau đây ra đời vào năm 1921 do Nguyễn Ái Quốc tham gia sáng lập, tập hợp nhân dân các nước thuộc địa Pháp?",opts:["Đảng Cộng sản Pháp","Hội Liên hiệp thuộc địa","Quốc tế Cộng sản","Hội Việt Nam Cách mạng Thanh niên"],ans:"B",isNew:true},
+  {q:"Hội nghị ngoại giao nào năm 1973 buộc Mĩ rút quân khỏi miền Nam Việt Nam, công nhận độc lập và toàn vẹn lãnh thổ Việt Nam?",opts:["Hội nghị Giơ-ne-vơ 1954","Hội nghị Pa-ri 1973","Hội nghị Véc-xai 1919","Hội nghị Hen-xin-ki 1975"],ans:"B",isNew:true},
+  {q:"Đến năm 2023, Việt Nam đã thiết lập quan hệ đối tác chiến lược toàn diện với bao nhiêu quốc gia?",opts:["3 quốc gia","5 quốc gia","6 quốc gia","8 quốc gia"],ans:"C",isNew:true},
+];
+
+const DS_DATA = [
+  {
+    context: `"Họ [những thanh niên trong phong trào Đông Du] đến Nhật Bản với một tinh thần thực sự cầu thị nhằm học hỏi những kinh nghiệm quý giá về sự thành công của Nhật Bản duy tân để trở về đánh Pháp, khôi phục Việt Nam, giành lại độc lập cho nước nhà."`,
+    source: "(Hoàng Văn Hiển, Tiếp cận Lịch sử thế giới và Lịch sử Việt Nam – Một cách nhìn, 2009)",
+    subs: [
+      {text:"a) Đoạn tư liệu đề cập tới phong trào yêu nước của nhân dân Việt Nam đầu thế kỉ XX.", ans:"D"},
+      {text:"b) Phong trào Đông du được xem như một hình thức xây dựng lực lượng ở Việt Nam đầu thế kỉ XX.", ans:"D"},
+      {text:"c) Phong trào Đông Du là quá trình đổi mới tư duy của các nhà cách mạng Việt Nam, kết nối giao lưu giữa Việt Nam và Nhật Bản.", ans:"D"},
+      {text:"d) Đây được xem là mốc khởi đầu, có ý nghĩa quan trọng thắt chặt mối quan hệ ngoại giao giữa Việt Nam và Nhật Bản xuyên suốt từ đầu thế kỉ XX cho đến nay.", ans:"S"},
+    ]
+  },
+  {
+    context: `"Như vậy, ngay từ những ngày đầu tiên của chính quyền cách mạng, đường lối ngoại giao của Chính phủ Việt Nam Dân chủ Cộng hòa đã thể hiện rõ mục tiêu đấu tranh vì nền độc lập, tự do của đất nước, dựa trên nguyên tắc hòa bình, hữu nghị, bình đẳng và hợp tác."`,
+    source: "(Vũ Dương Ninh, Lịch sử quan hệ đối ngoại Việt Nam (1940–2000))",
+    subs: [
+      {text:"a) Đoạn tư liệu thể hiện mục tiêu đấu tranh ngoại giao của Việt Nam sau Cách mạng Tháng Tám.", ans:"D"},
+      {text:"b) Sau Cách mạng tháng Tám, hoạt động ngoại giao của Việt Nam bắt đầu hình thành và bước đầu đạt nhiều kết quả tích cực.", ans:"S"},
+      {text:"c) Bài học về đối ngoại của nước Việt Nam Dân chủ Cộng hòa sau khi ra đời là \"cứng rắn về sách lược, mềm dẻo về nguyên tắc\".", ans:"S"},
+      {text:"d) Chủ trương đối ngoại của nước Việt Nam Dân chủ Cộng hòa sau khi ra đời đã để lại nhiều bài học cho đối ngoại Việt Nam hiện nay.", ans:"D"},
+    ]
+  },
+  {
+    context: `"Ngày 18 tháng 01, Chính phủ Cộng hòa Nhân dân Trung Hoa chính thức công nhận Việt Nam Dân chủ Cộng hòa. Ngày 30/01/1950, Chính phủ Liên Xô công nhận Việt Nam Dân chủ Cộng hòa..."`,
+    source: "(Vũ Dương Ninh, Lịch sử quan hệ đối ngoại Việt Nam (1940–2000))",
+    subs: [
+      {text:"a) Đoạn tư liệu đề cập đến ngoại giao Việt Nam trong kháng chiến chống Mỹ.", ans:"S"},
+      {text:"b) Từ những năm 50 của thế kỉ XX, hậu phương kháng chiến của nhân dân Việt Nam được mở rộng về không gian địa lý.", ans:"D"},
+      {text:"c) Thắng lợi của ngoại giao từ năm 1950 mở ra một mặt trận mới trong cuộc kháng chiến chống Pháp, tạo điều kiện cho công cuộc đi lên xây dựng chủ nghĩa xã hội trong cả nước.", ans:"S"},
+      {text:"d) Việc mở rộng quan hệ ngoại giao từ năm 1950 cho thấy bài học về mở rộng quan hệ đối ngoại vẫn còn có giá trị cho đến ngày nay.", ans:"D"},
+    ]
+  },
+  {
+    context: `"Hội nghị Trung ương Đảng lần thứ 13 (khóa III) quyết định triệt để tận dụng thời cơ, mở mặt trận ngoại giao, kết hợp chặt chẽ với đấu tranh quân sự và đấu tranh chính trị..."`,
+    source: "(Văn kiện Đảng toàn tập, Tập 28, NXB Chính trị quốc gia, 2003)",
+    subs: [
+      {text:"a) Đoạn tư liệu trên đề cập đến việc mở mặt trận ngoại giao trong cuộc kháng chiến chống Mỹ, cứu nước.", ans:"D"},
+      {text:"b) Trong cuộc kháng chiến chống Mỹ, cứu nước mặt trận ngoại giao đóng vai trò quyết định đến cục diện chiến tranh.", ans:"S"},
+      {text:"c) Đấu tranh quân sự và đấu tranh ngoại giao luôn có quan hệ biện chứng, với mối tương quan này tạo nên thắng lợi của cuộc kháng chiến.", ans:"D"},
+      {text:"d) Từ thực tiễn đấu tranh ngoại giao trong chiến tranh cách mạng (1945–1975) cho thấy mặt trận ngoại giao cần được mở ngay từ đầu cuộc chiến tranh.", ans:"S"},
+    ]
+  },
+  {
+    context: `"Đặt bút kí vào bản Hiệp định Pari lịch sử, tôi [Nguyễn Thị Bình] vô cùng xúc động... Tôi như thay mặt nhân dân và các chiến sĩ cách mạng miền Nam Việt Nam làm nhiệm vụ đấu tranh trên tiền tuyến..."`,
+    source: "(Nguyễn Thị Bình, Gia đình, bạn bè và đất nước – hồi kí, 2012)",
+    subs: [
+      {text:"a) Đoạn tư liệu đề cập đến nội dung của Hiệp định Pari về kết thúc chiến tranh lập lại hoà bình ở Việt Nam.", ans:"S"},
+      {text:"b) Thắng lợi của Hiệp định Paris là kết tinh của chủ nghĩa anh hùng cách mạng, tinh thần đại đoàn kết dân tộc.", ans:"D"},
+      {text:"c) Đây là thắng lợi có ý nghĩa quyết định buộc Mĩ phải rút quân về nước, tạo điều kiện cho Việt Nam đấu tranh thống nhất đất nước.", ans:"D"},
+      {text:"d) Hiệp định Pari được kí kết đánh dấu hoàn thành cuộc cách mạng dân tộc dân chủ nhân dân trên cả hai miền đất nước.", ans:"S"},
+    ]
+  },
+  {
+    context: `"Gắn kết chặt chẽ đối ngoại với quốc phòng, an ninh và phục vụ phát triển kinh tế – xã hội; kiên trì, kiên định đường lối độc lập, tự chủ, đa phương hóa, đa dạng hóa..."`,
+    source: "(Văn kiện Đại hội đại biểu toàn quốc lần thứ XI, NXB Chính trị Quốc gia Sự thật)",
+    subs: [
+      {text:"a) Đoạn tư liệu thể hiện đường lối phát triển quốc phòng an ninh của Việt Nam.", ans:"S"},
+      {text:"b) Nguyên nhân của đường lối đối ngoại này là thực hiện bảo đảm lợi ích tối cao của dân tộc.", ans:"D"},
+      {text:"c) Đảng Cộng sản Việt Nam chủ trương thực hiện chính sách đối ngoại tăng cường hợp tác liên minh quân sự với các cường quốc.", ans:"S"},
+      {text:"d) Chính sách đối ngoại đảm bảo sự kiên định mục tiêu độc lập dân tộc và chủ nghĩa xã hội trên nền tảng chủ nghĩa Mác–Lê-nin và tư tưởng Hồ Chí Minh.", ans:"D"},
+    ]
+  },
+  {
+    context: `"Ngày 11/01/2007, Việt Nam chính thức trở thành thành viên đầy đủ của Tổ chức Thương mại thế giới (WTO)... đã ghi nhận những thành quả đổi mới của Việt Nam trong quá trình tăng trưởng kinh tế nhanh..."`,
+    source: "(Đặng Đình Đào, Kinh tế Việt Nam ba năm gia nhập WTO, 2010)",
+    subs: [
+      {text:"a) Năm 2007, Việt Nam đã trở thành thành viên của tổ chức thương mại lớn nhất toàn cầu.", ans:"D"},
+      {text:"b) Đây là dấu ấn tích cực trên hành trình đổi mới và hội nhập quốc tế của Việt Nam, đòi hỏi Việt Nam duy trì cơ cấu nền kinh tế từ khi gia nhập WTO cho đến nay.", ans:"S"},
+      {text:"c) Tận dụng việc gia nhập WTO, Việt Nam đã phát huy tương đối tốt mọi khía cạnh của quyền lực mềm, chiến đấu và hiện đại hoá nền kinh tế phần lớn nhờ chủ trương và phản ứng nhanh nhạy của Chính phủ.", ans:"S"},
+      {text:"d) Những kết quả về tăng trưởng, đầu tư… cho thấy Việt Nam là đất nước \"mở\" sau khi gia nhập WTO và thực thi nghiêm túc các cam kết gia nhập.", ans:"D"},
+    ]
+  },
+  {
+    context: `"Ngày 23 tháng 10 năm 1991, sau nhiều nỗ lực của tất cả các bên, Hiệp định Pari về Campuchia được ký kết... ngày 5/11/1991, Việt Nam và Trung Quốc đã ký Tuyên bố bình thường hóa quan hệ giữa hai nước."`,
+    source: "(Vũ Dương Ninh, Đông Nam Á truyền thông và hội nhập, 2007)",
+    subs: [
+      {text:"a) Đoạn tư liệu trên phản ánh thành tựu đối ngoại của Việt Nam trong những năm đầu của thế kỷ XX.", ans:"S"},
+      {text:"b) Việc vấn đề Campuchia được giải quyết tạo tiền đề quan trọng để Việt Nam cải thiện quan hệ với ASEAN.", ans:"D"},
+      {text:"c) Hoạt động đối ngoại này góp phần quan trọng thực hiện mục tiêu giành độc lập, thống nhất toàn vẹn lãnh thổ và tiến lên xây dựng chủ nghĩa xã hội.", ans:"S"},
+      {text:"d) Bài học kinh nghiệm từ thành tựu đối ngoại giai đoạn trên là chuyển từ cách tiếp cận chủ yếu dựa trên ý thức hệ sang cách tiếp cận sát thực tế và toàn diện, đặt đúng mức lợi ích quốc gia dân tộc.", ans:"D"},
+    ]
+  },
+  {
+    context: `"Tăng cường đoàn kết với Lào và Cam-pu-chia, tôn trọng độc lập chủ quyền của nhau, thực hiện hợp tác lâu dài, giúp đỡ lẫn nhau, làm cho ba nước Đông Dương trở thành lực lượng vững chắc..."`,
+    source: "(Nghị quyết Hội nghị lần thứ 24 Ban Chấp hành Trung ương, 1975)",
+    subs: [
+      {text:"a) Đoạn tư liệu thể hiện hoạt động đối ngoại của Việt Nam trong giai đoạn 1975–1985.", ans:"D"},
+      {text:"b) Từ năm 1975, Việt Nam đã thiết lập quan hệ đối tác chiến lược toàn diện với Lào và Cam-pu-chia.", ans:"S"},
+      {text:"c) Trong giai đoạn 1975–1985, các hoạt động đối ngoại quyết định thắng lợi nhiệm vụ vừa kháng chiến vừa kiến quốc, tranh thủ sự ủng hộ của quốc tế cho cách mạng Việt Nam.", ans:"S"},
+      {text:"d) Ngoại giao nhân dân và đào tạo nguồn nhân lực là sợi dây kết nối bền chặt tình hữu nghị giữa thế hệ trẻ ba nước Đông Dương.", ans:"D"},
+    ]
+  },
+  {
+    context: `"Với chính sách đối ngoại rộng mở, chúng ta tuyên bố rằng: Việt Nam muốn là bạn với tất cả các nước trong cộng đồng thế giới, phấn đấu vì hoà bình, độc lập và phát triển."`,
+    source: "(Văn kiện Đảng, Toàn tập, Tập 51, NXB Chính trị quốc gia, 2007)",
+    subs: [
+      {text:"a) Đoạn tư liệu cho thấy Đảng Cộng sản Việt Nam chủ trương thiết lập quan hệ đối tác chiến lược toàn diện với tất cả các nước.", ans:"S"},
+      {text:"b) Hoạt động đối ngoại Việt Nam dựa trên nguyên tắc cao nhất là mang lại lợi ích kinh tế.", ans:"S"},
+      {text:"c) Chiến lược đối ngoại Việt Nam hiện nay là \"thêm bạn bớt thù\", mở rộng và đa dạng hoá quan hệ hợp tác quốc tế với mục tiêu giữ vững môi trường hoà bình, thúc đẩy hội nhập quốc tế.", ans:"D"},
+      {text:"d) Đặc điểm nổi bật của ngoại giao Việt Nam trong thời kì đổi mới là sự kết hợp nhuần nguyễn giữa nguyên tắc độc lập, tự chủ với sự linh hoạt trong phương thức thực hiện.", ans:"D"},
+    ]
+  },
+  // ===== BỔ SUNG (11–14) =====
+  {
+    context: `"Hội nghị Giơ-ne-vơ năm 1954 về Đông Dương kết thúc bằng việc ký Hiệp định đình chiến. Việt Nam tạm thời bị chia cắt ở vĩ tuyến 17. Hiệp định quy định tổng tuyển cử thống nhất vào tháng 7/1956 nhưng không được thực hiện do sự cản phá của Mỹ và chính quyền Sài Gòn."`,
+    source: "(Tổng hợp từ sách giáo khoa Lịch sử 12)",
+    isNew: true,
+    subs: [
+      {text:"a) Hiệp định Giơ-ne-vơ 1954 chính thức công nhận độc lập, chủ quyền và toàn vẹn lãnh thổ của Việt Nam.", ans:"D"},
+      {text:"b) Việt Nam bị chia cắt lâu dài thành hai miền theo tinh thần Hiệp định Giơ-ne-vơ.", ans:"S"},
+      {text:"c) Sau Hiệp định Giơ-ne-vơ, hoạt động đối ngoại của VNDCCH tập trung đấu tranh yêu cầu thi hành hiệp định.", ans:"D"},
+      {text:"d) Sự thất bại của tổng tuyển cử 1956 chủ yếu do phía Bắc không hợp tác thực hiện hiệp định.", ans:"S"},
+    ]
+  },
+  {
+    context: `"Đại hội Đảng lần thứ VI (1986) đề ra đường lối đổi mới toàn diện, trong đó đối ngoại chuyển sang chính sách 'mở cửa', đa phương hóa và đa dạng hóa, coi việc phát triển kinh tế là nhiệm vụ trung tâm."`,
+    source: "(Tổng hợp từ Văn kiện Đảng)",
+    isNew: true,
+    subs: [
+      {text:"a) Đại hội VI (1986) đánh dấu bước ngoặt trong chính sách đối ngoại của Việt Nam.", ans:"D"},
+      {text:"b) Trước Đổi mới 1986, Việt Nam đã có chính sách đối ngoại mở rộng, đa phương hóa toàn diện.", ans:"S"},
+      {text:"c) Sau Đổi mới, Việt Nam chủ trương chỉ duy trì quan hệ với các nước xã hội chủ nghĩa.", ans:"S"},
+      {text:"d) Lấy phát triển kinh tế làm trọng tâm là cơ sở để Việt Nam mở rộng quan hệ đối ngoại thực chất hơn.", ans:"D"},
+    ]
+  },
+  {
+    context: `"Trong kháng chiến chống Mỹ, Mặt trận Dân tộc giải phóng miền Nam Việt Nam đã thiết lập quan hệ với trên 40 quốc gia và tổ chức quốc tế, tạo sự ủng hộ rộng rãi của nhân dân thế giới."`,
+    source: "(Tổng hợp từ sách giáo khoa Lịch sử 12)",
+    isNew: true,
+    subs: [
+      {text:"a) Mặt trận Dân tộc giải phóng miền Nam là một trong những lực lượng đối ngoại quan trọng trong kháng chiến chống Mỹ.", ans:"D"},
+      {text:"b) Sự ủng hộ của quốc tế không có tác động đáng kể đến cuộc kháng chiến chống Mỹ.", ans:"S"},
+      {text:"c) Ngoại giao nhân dân kết hợp với ngoại giao nhà nước tạo thành thế \"hai chân\" vững chắc trong chiến lược đối ngoại chống Mỹ.", ans:"D"},
+      {text:"d) Mặt trận Dân tộc giải phóng miền Nam ký kết Hiệp định Pa-ri thay mặt Chính phủ VNDCCH.", ans:"S"},
+    ]
+  },
+  {
+    context: `"Từ năm 1995 đến nay, Việt Nam liên tục mở rộng quan hệ ngoại giao, ký kết các hiệp định thương mại tự do (FTA) với nhiều đối tác, tham gia tích cực vào các diễn đàn khu vực và toàn cầu như APEC, ASEM, ARF..."`,
+    source: "(Tổng hợp từ Bộ Ngoại giao Việt Nam)",
+    isNew: true,
+    subs: [
+      {text:"a) Việt Nam tham gia APEC năm 1998 là một minh chứng cho hội nhập kinh tế quốc tế sau đổi mới.", ans:"D"},
+      {text:"b) Việc ký kết các FTA chứng tỏ Việt Nam từ bỏ nguyên tắc độc lập tự chủ trong quan hệ quốc tế.", ans:"S"},
+      {text:"c) Chính sách đối ngoại của Việt Nam từ 1995 đến nay thể hiện sự kết hợp giữa hội nhập kinh tế và gìn giữ chủ quyền.", ans:"D"},
+      {text:"d) Tham gia các diễn đàn quốc tế giúp Việt Nam nâng cao vị thế và tranh thủ nguồn lực cho phát triển.", ans:"D"},
+    ]
+  },
+];
+
+const ESSAY_DATA = [
+  {
+    q: "Câu 1. Giải thích chủ trương \"hoà để tiến\" của Chính phủ Việt Nam Dân chủ Cộng hoà trong tháng 3–1946. Qua đó hãy chứng minh đây là sự nhân nhượng có nguyên tắc?",
+    html: `
+      <div class="essay-section">
+        <h4>★ Giải thích chủ trương "Hoà để tiến"</h4>
+        <p><strong>Bối cảnh:</strong> Sau 2/9/1945, đất nước ở thế "ngàn cân treo sợi tóc". Quân Tưởng ở miền Bắc, Pháp quay lại xâm lược miền Nam. Ngày 28/2/1946, Pháp và Trung Hoa Dân quốc ký Hiệp ước Hoa–Pháp.</p>
+        <p style="margin-top:8px;"><strong>Lựa chọn chiến lược:</strong> Đứng trước hai con đường – kiên quyết chống Pháp hoặc hoà hoãn – Chính phủ chọn "Hoà để tiến" thể hiện qua Hiệp định Sơ bộ 6/3/1946.</p>
+        <p style="margin-top:8px;"><strong>Mục đích:</strong></p>
+        <ul>
+          <li>Tránh đối mặt với nhiều kẻ thù cùng lúc</li>
+          <li>Đẩy 20 vạn quân Trung Hoa Dân quốc về nước</li>
+          <li>Tranh thủ thời gian xây dựng lực lượng, củng cố chính quyền, chuẩn bị kháng chiến</li>
+        </ul>
+      </div>
+      <div class="essay-section">
+        <h4>★ Chứng minh là nhân nhượng có nguyên tắc</h4>
+        <ul>
+          <li><strong>Nguyên tắc cốt lõi được giữ vững:</strong> Pháp phải công nhận Việt Nam là một quốc gia tự do, có chính phủ, nghị viện, quân đội và tài chính riêng.</li>
+          <li><strong>Chuyển kẻ thù chính xác:</strong> Từ "hoà Tưởng" sang "hoà Pháp" – Tưởng muốn lật đổ chính quyền, Pháp chỉ muốn đặt lại ách đô hộ. Hòa với Pháp để đẩy Tưởng là quyết định đúng đắn.</li>
+          <li><strong>Nhân nhượng để chuẩn bị:</strong> Ký hiệp định giúp có thời gian xây dựng lực lượng vũ trang, không phải là đầu hàng.</li>
+        </ul>
+        <div class="highlight">→ Đây là sự mềm dẻo về sách lược nhưng kiên định về nguyên tắc: bảo vệ độc lập, chủ quyền dân tộc.</div>
+      </div>
+    `
+  },
+  {
+    q: "Câu 2. Phân tích sự nhạy bén trong chính sách đối ngoại của Đảng Cộng sản Đông Dương và Mặt trận Việt Minh trong bối cảnh Chiến tranh thế giới thứ hai (1939–1945). Việc đứng về phe lực lượng Đồng minh có ý nghĩa gì?",
+    html: `
+      <div class="essay-section">
+        <h4>★ Sự nhạy bén trong chính sách đối ngoại</h4>
+        <ul>
+          <li>Từ năm 1941, Mặt trận Việt Minh ra đời đặt nhiệm vụ giải phóng dân tộc lên hàng đầu.</li>
+          <li>Đảng xác định Nhật–Pháp là kẻ thù chính, chủ trương đứng về phía Đồng minh (Liên Xô, Mỹ, Anh) trong CTTG II.</li>
+          <li>Hợp tác có giới hạn với một số lực lượng Đồng minh (cung cấp tin tình báo, cứu phi công Mỹ...).</li>
+        </ul>
+      </div>
+      <div class="essay-section">
+        <h4>★ Ý nghĩa của việc đứng về phe Đồng minh</h4>
+        <ul>
+          <li>Tạo danh nghĩa chính đáng cho lực lượng kháng Nhật ở Đông Dương.</li>
+          <li>Tranh thủ được sự đồng tình của dư luận quốc tế và ủng hộ ban đầu từ Mỹ.</li>
+          <li>Khi Nhật đầu hàng (8/1945), tạo điều kiện thuận lợi để Việt Minh nắm thời cơ khởi nghĩa giành chính quyền.</li>
+        </ul>
+        <div class="highlight">→ Sự nhạy bén đối ngoại góp phần tạo nên thời cơ và điều kiện quốc tế cho thắng lợi của Cách mạng tháng Tám 1945.</div>
+      </div>
+    `
+  },
+  {
+    q: "Câu 3. Tại sao ở đầu thế kỉ XX lại có những thay đổi trong hoạt động đối ngoại của các nhà yêu nước Việt Nam (Phan Bội Châu, Phan Châu Trinh) so với giai đoạn trước?",
+    html: `
+      <div class="essay-section">
+        <h4>★ Lý do thay đổi</h4>
+        <ul>
+          <li><strong>Thực dân Pháp đã thống trị:</strong> Việt Nam mất độc lập, không thể đấu tranh theo hình thức cần vương truyền thống.</li>
+          <li><strong>Bối cảnh quốc tế mới:</strong> Cách mạng Minh Trị Nhật Bản thành công (1868) tạo nguồn cảm hứng về con đường canh tân để cứu nước.</li>
+          <li><strong>Sự hình thành tư tưởng mới:</strong> Tiếp xúc với tư tưởng dân chủ tư sản, chủ nghĩa dân tộc phương Tây qua sách báo và các nhà tư tưởng Trung Quốc.</li>
+          <li><strong>Nhận thức mới:</strong> Hiểu rằng cần tranh thủ ngoại lực (Nhật Bản, Pháp tiến bộ) hay liên kết quốc tế để giải phóng dân tộc.</li>
+        </ul>
+        <div class="highlight">→ Đây là sự chuyển biến từ "đối ngoại phong kiến" sang "đối ngoại dân tộc cận đại", phù hợp với bối cảnh mới của thế giới và Việt Nam đầu thế kỉ XX.</div>
+      </div>
+    `
+  },
+  {
+    q: "Câu 4. So sánh chính sách đối ngoại của Việt Nam trong các giai đoạn 1945–1954 và 1954–1975.",
+    html: `
+      <div class="essay-section">
+        <h4>★ Điểm giống nhau</h4>
+        <ul>
+          <li>Mục tiêu cao nhất: bảo vệ chủ quyền quốc gia và toàn vẹn lãnh thổ.</li>
+          <li>Kết hợp sức mạnh dân tộc với sức mạnh thời đại.</li>
+          <li>Luôn thể hiện thiện chí hòa bình nhưng không nhân nhượng chủ quyền.</li>
+        </ul>
+      </div>
+      <div class="essay-section">
+        <h4>★ Điểm khác nhau</h4>
+        <table class="compare-table">
+          <tr>
+            <th>Tiêu chí</th>
+            <th>1945–1954</th>
+            <th>1954–1975</th>
+          </tr>
+          <tr>
+            <td><strong>Không gian</strong></td>
+            <td>Chủ yếu là các nước láng giềng và xã hội chủ nghĩa (từ sau 1950)</td>
+            <td>Mở rộng toàn cầu</td>
+          </tr>
+          <tr>
+            <td><strong>Phương châm</strong></td>
+            <td>Mềm dẻo giữa đối đầu và đối thoại qua các hiệp định</td>
+            <td>Kết hợp Quân sự – Chính trị – Ngoại giao. Ngoại giao là mặt trận chiến lược.</td>
+          </tr>
+          <tr>
+            <td><strong>Hướng tới</strong></td>
+            <td>Phá thế bao vây, tìm kiếm công nhận quốc tế</td>
+            <td>Tranh thủ sự ủng hộ của cả phe XHCN và phong trào giải phóng dân tộc, nhân dân yêu chuộng hòa bình thế giới</td>
+          </tr>
+        </table>
+      </div>
+    `
+  },
+  {
+    q: "Câu 5. So sánh hoạt động đối ngoại của Phan Bội Châu, Phan Châu Trinh với hoạt động của Nguyễn Ái Quốc đầu thế kỉ XX.",
+    html: `
+      <div class="essay-section">
+        <table class="compare-table">
+          <tr>
+            <th>Tiêu chí</th>
+            <th>Phan Bội Châu</th>
+            <th>Phan Châu Trinh</th>
+            <th>Nguyễn Ái Quốc</th>
+          </tr>
+          <tr>
+            <td><strong>Địa bàn</strong></td>
+            <td>Nhật, Trung Quốc; hoạt động bí mật, chuẩn bị lực lượng quân sự</td>
+            <td>Pháp và trong nước; viết báo, diễn thuyết công khai</td>
+            <td>Đa quốc gia (Pháp, Liên Xô, TQ...); kết hợp viết báo, hội nghị quốc tế</td>
+          </tr>
+          <tr>
+            <td><strong>Mục tiêu</strong></td>
+            <td>Cầu viện Nhật để dùng vũ trang giành độc lập</td>
+            <td>Tranh thủ Pháp để cải cách xã hội (duy tân)</td>
+            <td>Tìm con đường cứu nước đúng đắn; kết nối cách mạng VN với vô sản thế giới</td>
+          </tr>
+          <tr>
+            <td><strong>Hoạt động chính</strong></td>
+            <td>Đông Du, Việt Nam Quang phục hội, liên lạc Nga–Đức</td>
+            <td>Thư đề nghị cải cách, diễn thuyết, tiếp xúc cấp tiến Pháp</td>
+            <td>Yêu sách 1919, Đảng Cộng sản Pháp 1920, Hội Liên hiệp thuộc địa 1921...</td>
+          </tr>
+          <tr>
+            <td><strong>Kết quả</strong></td>
+            <td>Bước đầu kết nối khu vực nhưng không thành do dựa vào ngoại lực thiếu ổn định</td>
+            <td>Thúc đẩy dân trí, tạo phong trào chính trị sôi nổi nhưng chưa thay đổi bản chất thực dân</td>
+            <td>Xác định con đường vô sản đúng đắn; gắn dân tộc với phong trào vô sản quốc tế</td>
+          </tr>
+        </table>
+      </div>
+    `
+  },
+  {
+    q: "Câu 6. Từ hoạt động đối ngoại giai đoạn 1986 đến nay, hãy rút ra bài học kinh nghiệm cho công cuộc xây dựng và bảo vệ Tổ quốc hiện nay.",
+    html: `
+      <div class="essay-section">
+        <h4>★ Các bài học kinh nghiệm</h4>
+        <ul>
+          <li>Mọi hoạt động đối ngoại phải phục vụ độc lập, chủ quyền, toàn vẹn lãnh thổ và phát triển đất nước.</li>
+          <li>Độc lập, tự chủ kết hợp đa dạng hóa, đa phương hóa quan hệ.</li>
+          <li>Kết hợp sức mạnh dân tộc với sức mạnh thời đại.</li>
+          <li>Hội nhập chủ động, giữ gìn bản sắc và chủ quyền.</li>
+          <li>Kinh tế mạnh, chính trị ổn định, quốc phòng vững chắc là điều kiện tiên quyết để bảo vệ lợi ích quốc gia và triển khai đối ngoại hiệu quả.</li>
+        </ul>
+        <div class="highlight">→ Bài học xuyên suốt: "Thêm bạn bớt thù", kiên định mục tiêu độc lập dân tộc và chủ nghĩa xã hội, linh hoạt trong phương thức thực hiện.</div>
+      </div>
+    `
+  },
+  {
+    q: "Câu 7. Đánh giá tác động của việc Việt Nam bình thường hóa quan hệ với Trung Quốc và Hoa Kỳ.",
+    html: `
+      <div class="essay-section">
+        <h4>★ Với Trung Quốc (1991)</h4>
+        <ul>
+          <li><strong>Chính trị – An ninh:</strong> Chấm dứt căng thẳng biên giới, ổn định tình hình biên giới phía Bắc, tạo môi trường khu vực hòa bình.</li>
+          <li><strong>Kinh tế:</strong> Mở cơ hội hợp tác thương mại, đầu tư, đặc biệt là các tỉnh biên giới.</li>
+        </ul>
+        <div class="highlight">→ Thể hiện chủ trương "Khép lại quá khứ, hướng tới tương lai".</div>
+      </div>
+      <div class="essay-section">
+        <h4>★ Với Hoa Kỳ (1995)</h4>
+        <ul>
+          <li><strong>Kinh tế:</strong> Xóa bỏ cấm vận, mở thị trường lớn nhất thế giới, thu hút FDI và ODA.</li>
+          <li><strong>Đối ngoại:</strong> Bình thường hóa với phương Tây, nâng cao vị thế quốc tế.</li>
+          <li><strong>Xã hội:</strong> Thúc đẩy giao lưu văn hóa, giáo dục, giải quyết vấn đề nhân đạo (MIA, rà phá bom mìn).</li>
+        </ul>
+        <div class="highlight">→ Quyết sách đúng đắn, đưa Việt Nam vào giai đoạn hội nhập mạnh mẽ và phát triển bền vững.</div>
+      </div>
+    `
+  },
+  {
+    q: "Câu 8. Đánh giá tác động của hoạt động đối ngoại trong việc tích cực hợp tác về bảo vệ môi trường, giao lưu văn hoá và hỗ trợ nhân đạo của Việt Nam hiện nay.",
+    html: `
+      <div class="essay-section">
+        <h4>★ Bảo vệ môi trường</h4>
+        <ul>
+          <li>Việt Nam tham gia các hiệp ước quốc tế về biến đổi khí hậu (COP, Paris Agreement), nâng cao nhận thức và năng lực ứng phó.</li>
+          <li>Hợp tác với các tổ chức quốc tế (UNEP, GEF) trong bảo vệ đa dạng sinh học và quản lý tài nguyên biển.</li>
+        </ul>
+      </div>
+      <div class="essay-section">
+        <h4>★ Giao lưu văn hoá</h4>
+        <ul>
+          <li>Tham gia UNESCO, bảo tồn và phát huy di sản văn hóa thế giới tại Việt Nam.</li>
+          <li>Quảng bá hình ảnh đất nước, con người Việt Nam qua các lễ hội, triển lãm quốc tế.</li>
+          <li>Ngoại giao ẩm thực, du lịch giúp nâng cao "quyền lực mềm" của Việt Nam.</li>
+        </ul>
+      </div>
+      <div class="essay-section">
+        <h4>★ Hỗ trợ nhân đạo</h4>
+        <ul>
+          <li>Đóng góp lực lượng gìn giữ hòa bình LHQ (UNPKF) tại nhiều quốc gia.</li>
+          <li>Hỗ trợ nhân đạo khi có thảm họa thiên nhiên ở khu vực.</li>
+        </ul>
+        <div class="highlight">→ Những đóng góp này nâng cao uy tín và vị thế của Việt Nam, thể hiện trách nhiệm của một thành viên tích cực trong cộng đồng quốc tế.</div>
+      </div>
+    `
+  },
+];
+
+// ===================== STATE =====================
+let tnAnswers = {};
+let tnScore = 0;
+let tnLocked = [];
+
+let dsAnswers = {};
+let dsScore = 0;
+let dsLocked = [];
+
+// ===================== RENDER TN =====================
+function renderTN() {
+  const container = document.getElementById('tn-questions');
+  container.innerHTML = '';
+  TN_DATA.forEach((q, i) => {
+    const num = i + 1;
+    const div = document.createElement('div');
+    div.className = 'q-card';
+    div.id = `tn-${i}`;
+    const optLabels = ['A','B','C','D'];
+    let optsHtml = q.opts.map((o,j) => `
+      <div class="option" id="opt-${i}-${j}" onclick="selectTN(${i},${j})">
+        <span class="opt-label">${optLabels[j]}</span>
+        <span>${o}</span>
+      </div>`).join('');
+    div.innerHTML = `
+      <div class="q-num">Câu ${num}${q.isNew ? '<span class="new-badge">BỔ SUNG</span>' : ''}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">${optsHtml}</div>
+      <div class="q-feedback" id="fb-tn-${i}"></div>
+    `;
+    container.appendChild(div);
+  });
+  tnLocked = new Array(TN_DATA.length).fill(false);
+  tnAnswers = {};
+  tnScore = 0;
+  document.getElementById('tn-score').classList.remove('show');
+  updateTNProgress();
+}
+
+function selectTN(qi, oi) {
+  if (tnLocked[qi]) return;
+  const labels = ['A','B','C','D'];
+  const chosen = labels[oi];
+  tnAnswers[qi] = chosen;
+  tnLocked[qi] = true;
+  evaluateTN(qi);
+  updateTNProgress();
+  updateTNScoreDisplay();
+}
+
+function evaluateTN(qi) {
+  const q = TN_DATA[qi];
+  const labels = ['A','B','C','D'];
+  const chosen = tnAnswers[qi];
+  const correctIdx = labels.indexOf(q.ans);
+  const chosenIdx = labels.indexOf(chosen);
+  // Disable all options
+  for (let j=0; j<4; j++) {
+    const el = document.getElementById(`opt-${qi}-${j}`);
+    if (el) el.classList.add('disabled');
+  }
+  // Show correct answer
+  const correctEl = document.getElementById(`opt-${qi}-${correctIdx}`);
+  if (correctEl) correctEl.classList.add('reveal-correct');
+  // Handle chosen answer
+  const chosenEl = document.getElementById(`opt-${qi}-${chosenIdx}`);
+  if (chosen === q.ans) {
+    tnScore++;
+    if (chosenEl) {
+      chosenEl.classList.remove('reveal-correct', 'selected');
+      chosenEl.classList.add('correct');
+    }
+  } else {
+    if (chosenEl) {
+      chosenEl.classList.add('wrong');
+    }
+  }
+  // Show feedback
+  const fb = document.getElementById(`fb-tn-${qi}`);
+  if (chosen === q.ans) {
+    fb.textContent = '✓ Chính xác!';
+    fb.className = 'q-feedback correct-fb';
+  } else {
+    fb.textContent = `✗ Sai. Đáp án đúng: ${q.ans}`;
+    fb.className = 'q-feedback wrong-fb';
+  }
+}
+
+function updateTNProgress() {
+  const answered = Object.keys(tnAnswers).length;
+  const total = TN_DATA.length;
+  const pct = Math.round(answered/total*100);
+  document.getElementById('tn-progress-text').textContent = `${answered} / ${total} câu đã trả lời`;
+  document.getElementById('tn-progress-pct').textContent = `${pct}%`;
+  document.getElementById('tn-progress-fill').style.width = pct + '%';
+}
+
+function updateTNScoreDisplay() {
+  const total = TN_DATA.length;
+  const scoreEl = document.getElementById('tn-score');
+  scoreEl.textContent = `Điểm: ${tnScore}/${total}`;
+  scoreEl.classList.add('show');
+}
+
+function submitTN() {
+  showAllAnswersTN();
+  const total = TN_DATA.length;
+  showModal(tnScore, total, 'trắc nghiệm MC');
+}
+
+function resetTN() {
+  renderTN();
+}
+
+function showAllAnswersTN() {
+  TN_DATA.forEach((q, i) => {
+    if (!tnLocked[i]) {
+      tnLocked[i] = true;
+      // Disable all options
+      for (let j=0; j<4; j++) {
+        const el = document.getElementById(`opt-${i}-${j}`);
+        if (el) el.classList.add('disabled');
+      }
+    }
+    // Show correct answer
+    const labels = ['A','B','C','D'];
+    const correctIdx = labels.indexOf(q.ans);
+    const correctEl = document.getElementById(`opt-${i}-${correctIdx}`);
+    if (correctEl) {
+      correctEl.classList.add('reveal-correct');
+    }
+    // Set feedback
+    const fb = document.getElementById(`fb-tn-${i}`);
+    if (fb) {
+      fb.textContent = `Đáp án: ${q.ans}`;
+      fb.className = 'q-feedback correct-fb';
+    }
+  });
+  updateTNScoreDisplay();
+}
+
+// ===================== RENDER DS =====================
+function renderDS() {
+  const container = document.getElementById('ds-questions');
+  container.innerHTML = '';
+  DS_DATA.forEach((q, qi) => {
+    const div = document.createElement('div');
+    div.className = 'q-card';
+    div.id = `ds-${qi}`;
+    let subsHtml = q.subs.map((s,si) => `
+      <div class="ds-sub">
+        <div class="ds-label">${s.text}</div>
+        <div class="ds-buttons">
+          <button class="ds-btn" id="ds-d-${qi}-${si}" onclick="selectDS(${qi},${si},'D')">✓ Đúng</button>
+          <button class="ds-btn" id="ds-s-${qi}-${si}" onclick="selectDS(${qi},${si},'S')">✗ Sai</button>
+        </div>
+        <div class="q-feedback" id="fb-ds-${qi}-${si}"></div>
+      </div>`).join('');
+    div.innerHTML = `
+      <div class="q-num">Câu ${qi+1}${q.isNew ? '<span class="new-badge">BỔ SUNG</span>' : ''}</div>
+      <div class="q-quote">${q.context}<div class="q-source">${q.source}</div></div>
+      ${subsHtml}
+    `;
+    container.appendChild(div);
+  });
+  dsLocked = DS_DATA.map(q => new Array(q.subs.length).fill(false));
+  dsAnswers = {};
+  dsScore = 0;
+  document.getElementById('ds-score').classList.remove('show');
+  updateDSProgress();
+}
+
+function selectDS(qi, si, val) {
+  if (dsLocked[qi][si]) return;
+  dsLocked[qi][si] = true;
+  if (!dsAnswers[qi]) dsAnswers[qi] = {};
+  dsAnswers[qi][si] = val;
+  // lock buttons
+  const dBtn = document.getElementById(`ds-d-${qi}-${si}`);
+  const sBtn = document.getElementById(`ds-s-${qi}-${si}`);
+  [dBtn, sBtn].forEach(b => { if(b) b.classList.add('disabled'); });
+  // evaluate
+  const s = DS_DATA[qi].subs[si];
+  const correct = (val === s.ans);
+  if (correct) dsScore++;
+  // style correct answer
+  if (s.ans === 'D') {
+    if (dBtn) dBtn.classList.add('correct');
+  } else {
+    if (sBtn) sBtn.classList.add('correct');
+  }
+  // style chosen if wrong
+  if (!correct) {
+    const wrongBtn = val === 'D' ? dBtn : sBtn;
+    if (wrongBtn) wrongBtn.classList.add('wrong');
+  }
+  // feedback
+  const fb = document.getElementById(`fb-ds-${qi}-${si}`);
+  if (correct) {
+    fb.textContent = '✓ Chính xác!';
+    fb.className = 'q-feedback correct-fb';
+  } else {
+    fb.textContent = `✗ Sai. Đáp án đúng: ${s.ans==='D'?'Đúng':'Sai'}`;
+    fb.className = 'q-feedback wrong-fb';
+  }
+  updateDSProgress();
+  updateDSScoreDisplay();
+}
+
+function updateDSProgress() {
+  let answered = 0;
+  const total = DS_DATA.reduce((a,q)=>a+q.subs.length,0);
+  DS_DATA.forEach((q,qi) => {
+    if (dsAnswers[qi]) answered += Object.keys(dsAnswers[qi]).length;
+  });
+  const pct = Math.round(answered/total*100);
+  document.getElementById('ds-progress-text').textContent = `${answered} / ${total} ý đã trả lời`;
+  document.getElementById('ds-progress-pct').textContent = `${pct}%`;
+  document.getElementById('ds-progress-fill').style.width = pct + '%';
+}
+
+function updateDSScoreDisplay() {
+  const total = DS_DATA.reduce((a,q)=>a+q.subs.length,0);
+  const scoreEl = document.getElementById('ds-score');
+  scoreEl.textContent = `Điểm: ${dsScore}/${total}`;
+  scoreEl.classList.add('show');
+}
+
+function submitDS() {
+  showAllAnswersDS();
+  const total = DS_DATA.reduce((a,q)=>a+q.subs.length,0);
+  showModal(dsScore, total, 'đúng/sai');
+}
+
+function resetDS() {
+  renderDS();
+}
+
+function showAllAnswersDS() {
+  DS_DATA.forEach((q, qi) => {
+    q.subs.forEach((s, si) => {
+      if (!dsLocked[qi][si]) {
+        dsLocked[qi][si] = true;
+        const dBtn = document.getElementById(`ds-d-${qi}-${si}`);
+        const sBtn = document.getElementById(`ds-s-${qi}-${si}`);
+        [dBtn, sBtn].forEach(b => { if(b) b.classList.add('disabled'); });
+      }
+      // show correct answer
+      const dBtn = document.getElementById(`ds-d-${qi}-${si}`);
+      const sBtn = document.getElementById(`ds-s-${qi}-${si}`);
+      if (s.ans === 'D' && dBtn) dBtn.classList.add('correct');
+      if (s.ans === 'S' && sBtn) sBtn.classList.add('correct');
+      const fb = document.getElementById(`fb-ds-${qi}-${si}`);
+      if (fb) {
+        fb.textContent = `Đáp án: ${s.ans==='D'?'Đúng':'Sai'}`;
+        fb.className = 'q-feedback correct-fb';
+      }
+    });
+  });
+  updateDSScoreDisplay();
+}
+
+// ===================== RENDER ESSAY =====================
+function renderEssay() {
+  const container = document.getElementById('essay-questions');
+  container.innerHTML = '';
+  ESSAY_DATA.forEach((e, i) => {
+    const div = document.createElement('div');
+    div.className = 'essay-card';
+    div.innerHTML = `
+      <div class="essay-header" onclick="toggleEssay(${i})" id="eh-${i}">
+        <div class="essay-q">${e.q}</div>
+        <div class="essay-toggle">+</div>
+      </div>
+      <div class="essay-body" id="eb-${i}">${e.html}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function toggleEssay(i) {
+  const header = document.getElementById(`eh-${i}`);
+  const body = document.getElementById(`eb-${i}`);
+  header.classList.toggle('open');
+  body.classList.toggle('open');
+}
+
+// ===================== TABS =====================
+function switchTab(btn, name) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===================== MODAL =====================
+function showModal(correct, total, type) {
+  const pct = Math.round(correct/total*100);
+  const modal = document.getElementById('result-modal');
+  document.getElementById('modal-score').textContent = correct;
+  document.getElementById('modal-label').textContent = `/ ${total} câu ${type} đúng (${pct}%)`;
+  let medal = '📚', title = 'Cần ôn tập thêm!';
+  if (pct >= 90) { medal = '🏆'; title = 'Xuất sắc!'; }
+  else if (pct >= 75) { medal = '🌟'; title = 'Giỏi!'; }
+  else if (pct >= 60) { medal = '👍'; title = 'Khá tốt!'; }
+  document.getElementById('modal-medal').textContent = medal;
+  document.getElementById('modal-title').textContent = title;
+  modal.classList.add('show');
+}
+function closeModal() {
+  document.getElementById('result-modal').classList.remove('show');
+}
+
+// ===================== INIT =====================
+renderTN();
+renderDS();
+renderEssay();
+</script>
+</body>
+</html>
